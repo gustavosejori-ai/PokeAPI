@@ -13,10 +13,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+from sqlalchemy import text
+
 @app.get("/")
 def home():
-    with engine.connect() as connetion:
-        return {"messagem": "Conexao com PostgreSQL funcionou!"}
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 1"))
+
+    return {"message": "Conexão com PostgreSQL funcionou!"}
 
 @app.get("/pokemon")
 def listar_pokemons(page : int= 1, size: int= 10, db: Session = Depends(get_db)):

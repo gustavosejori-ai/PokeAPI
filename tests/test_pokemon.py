@@ -127,6 +127,11 @@ def test_paginacao_com_valor_invalido():
     assert response.json()["detail"] == "Page e size devem ser maiores que 0"
     assert response.status_code == 400
 
+def test_paginacao_com_size_invalido():
+    response = client.get("/pokemon?page=1&size=0")
+
+    assert response.status_code == 400
+
 def test_cadastrar_pokemon():
     dados = {
          "id": 150,

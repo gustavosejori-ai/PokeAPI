@@ -6,11 +6,16 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 load_dotenv()
 
-DB_USER = os.getenv("DB_USER", "pokeapi")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "pokeapi123")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "5432")
-DB_NAME = os.getenv("DB_NAME", "pokeapi")
+DB_NAME = os.getenv("DB_NAME")
+
+if not DB_USER or not DB_PASSWORD or not DB_NAME:
+    raise ValueError(
+        "DB_USER, DB_PASSWORD e DB_NAME precisam estar configurados."
+    )
 
 DATABASE_URL = (
     f"postgresql+psycopg://{DB_USER}:{DB_PASSWORD}"
@@ -20,15 +25,16 @@ DATABASE_URL = (
 engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
-    autoflush= False,
-    autocommit = False,
-    bind= engine
+    autoflush=False,
+    autocommit=False,
+    bind=engine
 )
 
 Base = declarative_base()
 
+
 def get_db():
-    db= SessionLocal()
+    db = SessionLocal()
     try:
         yield db
     finally:

@@ -4,13 +4,18 @@ from app.services.pokeapi import buscar_pokemon, extrair_dados_pokemon
 from app.models import Pokemon
 
 def salvar_pokemon(db: Session, dados: dict):
-    pokemon = Pokemon(**dados)
+    try:
+        pokemon = Pokemon(**dados)
 
-    db.add(pokemon)
-    db.commit()
-    db.refresh(pokemon)
+        db.add(pokemon)
+        db.commit()
+        db.refresh(pokemon)
 
-    return pokemon
+        return pokemon
+
+    except Exception:
+        db.rollback()
+        raise
 
 def importar_pokemon(db: Session, nome:str):
     dados_api = buscar_pokemon(nome)
@@ -34,5 +39,5 @@ def importar_primeira_geracao(db: Session):
 
         if pokemon is not None:
             total_importados += 1
-            
+
     return total_importados

@@ -1,7 +1,10 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.dialects.postgresql import JSON
 from app.database import Base
+
 from pydantic import BaseModel
+
+
 class Pokemon(Base):
     __tablename__ = "pokemons"
     id= Column(Integer,primary_key=True, index=True)

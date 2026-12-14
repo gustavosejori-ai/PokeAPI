@@ -2,13 +2,20 @@ name: Testes Python
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   testes:
     runs-on: ubuntu-latest
+
+    env:
+      DB_USER: pokeapi_test
+      DB_PASSWORD: test_password
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: pokeapi_test
 
     steps:
       - name: Baixar codigo
