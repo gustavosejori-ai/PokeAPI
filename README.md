@@ -36,6 +36,14 @@ Além disso, o projeto possui testes automatizados com Pytest, containerização
 - Automatizar testes.
 - Executar a aplicação utilizando containers.
 
+## API publicada
+
+A aplicação está hospedada na plataforma Render e utiliza PostgreSQL para armazenamento dos dados.
+
+- **API online:** https://pokeapi-98q6.onrender.com
+- **Documentação Swagger:** https://pokeapi-98q6.onrender.com/docs
+
+A API possui os dados dos 151 Pokémon da primeira geração previamente importados para o banco de dados.
 ---
 
 ## 2. Tecnologias utilizadas
