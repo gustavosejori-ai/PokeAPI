@@ -152,8 +152,12 @@ Responsável pela conexão com o PostgreSQL, criação do engine, configuração
 
 **app/models.py**
 
-Define o modelo SQLAlchemy `Pokemon`, responsável pela estrutura da tabela no banco, e o modelo Pydantic `PokemonCreate`, utilizado para validar os dados recebidos.
+Define os modelos utilizados na aplicação:
 
+- `Pokemon`: modelo SQLAlchemy responsável pela estrutura da tabela no PostgreSQL.
+- `PokemonCreate`: modelo Pydantic responsável pela validação dos dados recebidos pela API.
+- `PokemonResponse`: define a estrutura dos dados retornados nas respostas da API.
+- `PokemonDeleteResponse`: define a estrutura da resposta de exclusão de um Pokémon.
 **app/services/pokeapi.py**
 
 Contém as funções responsáveis por consultar a PokéAPI oficial e extrair os dados necessários.
@@ -634,23 +638,33 @@ poetry run python -m pytest --cov=app --cov-report=term-missing
 
 ### Cenários testados
 
-O projeto possui 12 testes automatizados:
+### Cenários testados
+
+O projeto possui 19 testes automatizados:
 
 | Nº | Cenário |
 |---|---|
 | 1 | Listagem sem registros |
 | 2 | Listagem com Pokémon cadastrados |
-| 3 | Paginação |
-| 4 | Busca por ID |
+| 3 | Paginação de Pokémon |
+| 4 | Busca de Pokémon por ID |
 | 5 | Busca de Pokémon inexistente |
-| 6 | Paginação com parâmetros inválidos |
-| 7 | Cadastro de Pokémon |
-| 8 | Tentativa de cadastro duplicado |
-| 9 | Atualização de Pokémon |
-| 10 | Atualização de Pokémon inexistente |
-| 11 | Exclusão de Pokémon |
-| 12 | Exclusão de Pokémon inexistente |
+| 6 | Paginação com valor inválido |
+| 7 | Paginação com tamanho inválido |
+| 8 | Cadastro de Pokémon |
+| 9 | Tentativa de cadastro com ID duplicado |
+| 10 | Atualização de Pokémon |
+| 11 | Atualização de Pokémon inexistente |
+| 12 | Exclusão de Pokémon |
+| 13 | Exclusão de Pokémon inexistente |
+| 14 | Cadastro com nome vazio ou contendo apenas espaços |
+| 15 | Cadastro com altura inválida |
+| 16 | Cadastro com peso inválido |
+| 17 | Atualização com nome vazio ou contendo apenas espaços |
+| 18 | Atualização com altura inválida |
+| 19 | Atualização com peso inválido |
 
+Resultado da última execução: **19 testes aprovados**.
 ---
 
 ## 13. Integração contínua — GitHub Actions

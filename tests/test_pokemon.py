@@ -255,3 +255,152 @@ def test_deleta_pokemon_inexistente():
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Pokemon nao encontrado."
+
+def test_cadastrar_com_nome_vazio():
+    dados = {
+        "id": 999,
+        "name": "   ",
+        "height": 10,
+        "weight": 100,
+        "types": ["normal"],
+        "sprites": {}
+    }
+    response = client.post("/pokemon/adicionar", json = dados)
+
+    assert response.status_code == 422
+
+    db = TestingSessionLocal()
+    pokemon = db.query(Pokemon).filter(Pokemon.id == 999).first()
+    db.close()
+    
+    assert pokemon is None
+
+def test_cadastrar_com_altura_invalida():
+    dados = {
+        "id": 999,
+        "name": "teste",
+        "height": -10,
+        "weight": 100,
+        "types": ["normal"],
+        "sprites": {}
+    }
+    response = client.post("/pokemon/adicionar", json=dados)
+    assert response.status_code == 422
+    db = TestingSessionLocal()
+    pokemon = db.query(Pokemon).filter(Pokemon.id == 999).first()
+    db.close()
+    assert pokemon is None
+
+def test_cadastrar_com_peso_invalido():
+    dados = {
+        "id": 999,
+        "name": "teste",
+        "height": 100,
+        "weight": -10,
+        "types": ["normal"],
+        "sprites": {}
+    }
+    response = client.post("pokemon/adicionar", json=dados)
+    assert response.status_code == 422
+    db = TestingSessionLocal()
+    pokemon = db.query(Pokemon).filter(Pokemon.id == 999).first()
+    db.close()
+    assert pokemon is None
+
+def test_atualizar_pokemon_nome_vazio():
+    db = TestingSessionLocal()
+    pokemon = Pokemon(
+        id=25,
+        name="pikachu",
+        height=4,
+        weight=60,
+        types=["electric"],
+        sprites={}
+    )
+    db.add(pokemon)
+    db.commit()
+    db.close()
+
+    dados = {
+        "id": 25,
+        "name": "   ",
+        "height": 4,
+        "weight": 60,
+        "types": ["electric"],
+        "sprites": {}
+    }
+
+    response = client.put("/pokemon/atualiza/25", json=dados)
+
+    assert response.status_code == 422
+
+    db = TestingSessionLocal()
+    pokemon = db.query(Pokemon).filter(Pokemon.id == 25).first()
+    db.close()
+    assert pokemon.name == "pikachu"
+
+def test_atualizar_pokemon_altura_invalida():
+    db = TestingSessionLocal()
+    pokemon = Pokemon(
+        id=25,
+        name="pikachu",
+        height=4,
+        weight=60,
+        types=["electric"],
+        sprites={}
+    )
+    db.add(pokemon)
+    db.commit()
+    db.close()
+
+    dados = {
+        "id": 25,
+        "name": "pikachu",
+        "height": -10,
+        "weight": 60,
+        "types": ["electric"],
+        "sprites": {}
+    }
+
+    response = client.put("/pokemon/atualiza/25", json=dados)
+
+    assert response.status_code == 422
+
+    db = TestingSessionLocal()
+    pokemon = db.query(Pokemon).filter(Pokemon.id == 25).first()
+    db.close()
+
+    assert pokemon.height == 4
+
+def test_atualizar_pokemon_peso_invalido():
+    db = TestingSessionLocal()
+    pokemon = Pokemon(
+        id=25,
+        name="pikachu",
+        height=4,
+        weight=60,
+        types=["electric"],
+        sprites={}
+    )
+    db.add(pokemon)
+    db.commit()
+    db.close()
+
+    dados = {
+        "id": 25,
+        "name": "pikachu",
+        "height": 4,
+        "weight": -100,
+        "types": ["electric"],
+        "sprites": {}
+    }
+
+    response = client.put("/pokemon/atualiza/25", json=dados)
+
+    assert response.status_code == 422
+
+    db = TestingSessionLocal()
+    pokemon = db.query(Pokemon).filter(Pokemon.id == 25).first()
+    db.close()
+
+    assert pokemon.weight == 60
